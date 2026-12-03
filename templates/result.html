@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Results | QuizMaster</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body class="inner-page"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<nav class="topbar"><a class="brand" href="/"><span class="brand-mark">Q</span> QUIZ<span>MASTER</span></a><a class="back-link" href="/subjects">← Subjects</a></nav>
+<main class="result-shell">
+  <div class="result-hero"><div class="eyebrow"><span class="pulse-dot"></span> ROUND COMPLETE</div><h1>That's a wrap.<br><span>Here's how you did.</span></h1>
+    <div class="score-ring" style="--score: {{ percentage }}%"><div><strong>{{ percentage }}%</strong><small>YOUR SCORE</small></div></div>
+    <h2>{{ score }} <span>/ {{ total }} correct</span></h2><p>You completed the {{ subject }} challenge. Keep going to improve your personal best.</p>
+    <div class="result-actions"><a class="primary-btn" href="/subjects">Choose another subject <span>→</span></a><a class="secondary-btn" href="/">Back to home</a></div>
+  </div>
+  <section class="review-section"><div class="review-title"><div><div class="eyebrow">YOUR ANSWER REPORT</div><h2>Review your answers</h2></div><span class="subject-chip">{{ subject }}</span></div>
+  {% for item in answers %}
+    <article class="review-card {{ 'review-correct' if item.is_correct else 'review-wrong' }}">
+      <div class="review-status">{{ '✓ CORRECT' if item.is_correct else '✕ INCORRECT' }}</div>
+      <h3>{{ loop.index }}. {{ item.question }}</h3>
+      <p>Your answer: <strong>{{ item.chosen if item.chosen else 'No answer' }}</strong></p>
+      {% if not item.is_correct %}<p>Correct answer: <strong>{{ item.correct_answer }}</strong></p>{% endif %}
+    </article>
+  {% endfor %}
+  </section>
+</main></body></html>

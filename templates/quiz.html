@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ subject }} Quiz | QuizMaster</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body class="inner-page quiz-page"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<nav class="topbar"><a class="brand" href="/"><span class="brand-mark">Q</span> QUIZ<span>MASTER</span></a><a class="back-link" href="/subjects">✕ Exit quiz</a></nav>
+<main class="quiz-shell">
+  <div class="quiz-heading"><div class="eyebrow"><span class="pulse-dot"></span> FOCUS MODE · {{ subject|upper }}</div><h1>Take your time.<br><span>Make every answer count.</span></h1><p>Choose the answer you believe is right. Your feedback will appear immediately.</p></div>
+  <section class="question-panel" id="questionPanel" data-subject="{{ subject }}">
+    <div class="question-meta"><span class="question-counter">QUESTION <b id="currentNum">01</b> / {{ total }}</span><span class="subject-chip">{{ subject }}</span></div>
+    <div class="quiz-progress"><span id="quizProgress"></span></div>
+    <h2 id="questionText">Loading your question...</h2>
+    <div class="answer-grid" id="answerGrid"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="primary-btn next-btn" id="nextBtn" disabled>Continue <span>→</span></button>
+  </section>
+</main>
+<script>window.QUIZ_TOTAL = {{ total }};</script><script src="{{ url_for('static', filename='js/quiz.js') }}"></script></body></html>

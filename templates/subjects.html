@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose a Subject | QuizMaster</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body class="inner-page"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<nav class="topbar"><a class="brand" href="/"><span class="brand-mark">Q</span> QUIZ<span>MASTER</span></a><a class="back-link" href="/">← Home</a></nav>
+<main class="content-shell">
+  <div class="section-heading"><div class="eyebrow"><span class="pulse-dot"></span> PICK YOUR NEXT CHALLENGE</div>
+    <h1>Choose a subject<br><span>you'd love to explore.</span></h1>
+    <p>Choose your field, trust your knowledge, and see how far you can go.</p></div>
+  <div class="subject-grid">
+  {% set icons = {'History':'⌛','Biology':'❋','Math':'∑','Astrology':'☾','Geography':'◎','Technology':'⌘'} %}
+  {% set colors = {'History':'violet','Biology':'green','Math':'blue','Astrology':'pink','Geography':'orange','Technology':'cyan'} %}
+  {% for subject in subjects %}
+    <a class="subject-card {{ colors[subject] }}" href="{{ url_for('quiz', subject=subject) }}">
+      <div class="subject-top"><span class="subject-icon">{{ icons[subject] }}</span><span class="card-arrow">↗</span></div>
+      <h2>{{ subject }}</h2><p>Explore, think, and challenge yourself.</p>
+      <div class="progress-label"><span>Best completion score</span><b>{{ progress.get(subject, 0) }}%</b></div>
+      <div class="progress-track"><span style="width: {{ progress.get(subject, 0) }}%"></span></div>
+      <div class="card-bottom"><span>50 QUESTIONS IN BANK</span><span>10 PER ROUND →</span></div>
+    </a>
+  {% endfor %}
+  </div>
+</main><script src="{{ url_for('static', filename='js/main.js') }}"></script></body></html>
